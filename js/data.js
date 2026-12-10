@@ -259,7 +259,7 @@ const SKINCARE_DATA = {
     },
   ],
 
-  // 4. Data Kuis Kondisi Kulit (Interactive Skin Diagnostic)
+  
   quizQuestions: [
     {
       id: 1,

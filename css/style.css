@@ -1,18 +1,20 @@
-/* style.css - Custom aesthetic styling for beautyguide. */
+/* style.css - Custom aesthetic styling for beautyguide. matching PDF design */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-  --bg-primary: #FAF8F5;
-  --bg-secondary: #F4EFEA;
+  --bg-primary: #FAF7F3;
+  --bg-secondary: #F3ECE4;
+  --bg-taupe: #E6D7CD;
   --bg-card: #FFFFFF;
-  --text-main: #25201D;
-  --text-muted: #756D67;
-  --border-subtle: #EAE3D9;
-  --accent-espresso: #28211E;
-  --accent-espresso-hover: #3C332E;
-  --accent-warm: #C49A78;
-  --accent-sage: #7B8F77;
+  --text-main: #4A2E29;
+  --text-burgundy: #7A3E36;
+  --text-burgundy-dark: #5E2E28;
+  --text-muted: #786059;
+  --border-subtle: #E5D7CE;
+  --pill-terracotta: #BA8B7E;
+  --pill-terracotta-active: #885447;
+  --accent-burgundy: #7A2E26;
 }
 
 body {
@@ -27,35 +29,126 @@ body {
   font-family: 'Playfair Display', Georgia, serif;
 }
 
+.font-display {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Playfair Display', cursive;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4EFEA;
+  background: #F3ECE4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D8CEBE;
+  background: #D5C2B6;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #BBAF9E;
+  background: #B89D8E;
 }
 
-/* Glassmorphism soft effect */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(234, 227, 217, 0.8);
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
+/* Glassmorphism soft nav */
 .glass-nav {
-  background: rgba(250, 248, 245, 0.92);
+  background: rgba(250, 247, 243, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(234, 227, 217, 0.7);
+  border-bottom: 1px solid rgba(229, 215, 206, 0.75);
+}
+
+/* Warm ambient radial glow behind video & product grids (matching PDF) */
+.warm-ambient-glow {
+  position: relative;
+}
+.warm-ambient-glow::before {
+  content: '';
+  position: absolute;
+  inset: -24px -16px;
+  background: radial-gradient(ellipse at center, rgba(247, 232, 186, 0.58) 0%, rgba(250, 247, 243, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.warm-ambient-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Quiz CTA Gradient Pill */
+.btn-quiz-gradient {
+  background: linear-gradient(135deg, #D59483 0%, #9E5448 100%);
+  color: #FFFFFF;
+  transition: all 0.25s ease;
+}
+.btn-quiz-gradient:hover {
+  background: linear-gradient(135deg, #C78270 0%, #8A4439 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(158, 84, 72, 0.45);
+}
+
+/* Hero CTA pill */
+.btn-hero-guide {
+  background: linear-gradient(135deg, #BA8B7E 0%, #96665A 100%);
+  color: #FFFFFF;
+  transition: all 0.25s ease;
+}
+.btn-hero-guide:hover {
+  background: linear-gradient(135deg, #AA7A6D 0%, #835449 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(131, 84, 73, 0.4);
+}
+
+/* Pillar cards matching PDF warm organic cards */
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  min-height: 290px;
+  color: #FFFDFB;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px -10px rgba(74, 46, 41, 0.32);
+}
+.pillar-card-1 {
+  background: radial-gradient(circle at 30% 25%, rgba(168, 125, 107, 0.92), rgba(102, 70, 58, 0.98));
+}
+.pillar-card-2 {
+  background: radial-gradient(circle at 70% 25%, rgba(156, 108, 92, 0.92), rgba(92, 58, 48, 0.98));
+}
+.pillar-card-3 {
+  background: radial-gradient(circle at 50% 20%, rgba(160, 120, 102, 0.92), rgba(104, 72, 59, 0.98));
+}
+.pillar-card-4 {
+  background: radial-gradient(circle at 65% 30%, rgba(164, 122, 103, 0.92), rgba(98, 66, 54, 0.98));
+}
+
+/* Ingredient & filter pills */
+.pill-terracotta {
+  background: linear-gradient(180deg, #C39386 0%, #A9796D 100%);
+  color: #FFFFFF;
+  transition: all 0.2s ease;
+}
+.pill-terracotta:hover {
+  background: linear-gradient(180deg, #B28174 0%, #98685C 100%);
+}
+.pill-terracotta-active {
+  background: linear-gradient(180deg, #8E5B4E 0%, #754539 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -2px rgba(117, 69, 57, 0.42);
 }
 
 /* Animation utilities */
@@ -65,8 +158,8 @@ body {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 154, 120, 0.35); }
-  50% { box-shadow: 0 0 0 10px rgba(196, 154, 120, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 154, 120, 0.38); }
+  50% { box-shadow: 0 0 0 12px rgba(196, 154, 120, 0); }
 }
 
 .animate-fade-in {
@@ -74,7 +167,7 @@ body {
 }
 
 .pulse-glow {
-  animation: pulseGlow 2.5s infinite;
+  animation: pulseGlow 2.4s infinite;
 }
 
 /* Card hover smooth lift */
@@ -83,14 +176,18 @@ body {
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(40, 33, 30, 0.08);
+  box-shadow: 0 18px 34px -10px rgba(74, 46, 41, 0.14);
 }
 
-/* Active tab state */
-.nav-tab.active {
-  color: #25201D;
+/* Active tab state matching PDF */
+.nav-tab {
+  color: #7A3E36;
+  letter-spacing: 0.06em;
   position: relative;
-  font-weight: 600;
+}
+.nav-tab.active {
+  color: #5E2E28;
+  font-weight: 700;
 }
 .nav-tab.active::after {
   content: '';
@@ -99,7 +196,7 @@ body {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: #25201D;
+  background-color: #7A3E36;
   border-radius: 2px;
 }
 
@@ -115,7 +212,7 @@ body {
   border-radius: 9999px;
   border: 1px solid var(--border-subtle);
   background-color: #FAF6F0;
-  color: #574B43;
+  color: #5E3F37;
 }
 
 /* Modal backdrop animation */
@@ -124,4 +221,14 @@ body {
 }
 .modal-content {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease-out;
+}
+
+/* Print optimization for Quiz Summary */
+@media print {
+  header, footer, #savedDrawer, #searchModal, #videoModal, #productDetailModal {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
 }
